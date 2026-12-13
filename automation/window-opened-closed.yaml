@@ -18,10 +18,14 @@ blueprint:
           device_class: window
 #          device_class: [ window, door ]
 
-#    notify_device:
-#      name notify device
-#      description: Device to use for notifications
-#      selector:
+    notify_device:
+      name: notify device
+      description: Device to use for notifications
+      selector:
+        entity:
+          domain: notify
+#          device_class: speaker
+#          integration: Alexa Devices
       
 trigger:
   - platform: state
@@ -52,21 +56,27 @@ action:
             id:
               - opening
         sequence:
-          - service: notify.alexa_media_echo_kitchen_2
+          - action: notify.send_message
+            continue_on_error: true
             metadata: {}
+            target:
+              entity_id: !input notify_device
             data:
               message: >-
                 Thank you for opening the window.
                 Now it is
-                {{ states('sensor.aqara_temp_humidity_sensor_balcony_temperature') | float(0) }}
+                {{ states('sensor.balcony_temp_humidity_sensor_balcony_temperature') | float(0) }}
                 degrees outside.
       - conditions:
           - condition: trigger
             id:
               - closing
         sequence:
-          - service: notify.alexa_media_echo_kitchen_2
+          - action: notify.send_message
+            continue_on_error: true
             metadata: {}
+            target:
+              entity_id: !input notify_device
             data:
               message: >-
                 Thank you for closing the window.
