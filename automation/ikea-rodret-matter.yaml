@@ -2,7 +2,7 @@ blueprint:
   name: IKEA Rodret/Trådfri two button remote using Matter.
   description: Configure a buttons on an IKEA Rodret Matter connected remote.
   domain: automation
-  source_url: https://github.com/bengtmartensson/homeassistant-blueprints/automation/ikea-rodret-matter.yaml
+  source_url: https://github.com/bengtmartensson/homeassistant-blueprints/blob/master/automation/ikea-rodret-matter.yaml
   author: Bengt Martensson
   input:
     button_up:

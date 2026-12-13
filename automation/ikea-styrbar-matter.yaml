@@ -2,7 +2,7 @@ blueprint:
   name: IKEA Styrbar four button remote using Matter,
   description: Configure a buttons on an IKEA Somrig Matter connected remote.
   domain: automation
-  source_url: https://github.com/bengtmartensson/homeassistant-blueprints/automation/ikea-somrig-matter-event-button.yaml
+  source_url: https://github.com/bengtmartensson/homeassistant-blueprints/blob/master/automation/ikea-somrig-matter-event-button.yaml
   author: Bengt Martensson
   input:
     button_up:

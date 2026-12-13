@@ -2,7 +2,7 @@ blueprint:
   name: Aqara Matter event button
   description: Configure a buttons on an Aqara Matter connected button remote.
   domain: automation
-  source_url: https://github.com/bengtmartensson/homeassistant-blueprints/automation/matter_event_button.yaml
+  source_url: https://github.com/bengtmartensson/homeassistant-blueprints/blob/master/automation/matter_event_button.yaml
   author: Bengt Martensson
   input:
     button:

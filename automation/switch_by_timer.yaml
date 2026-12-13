@@ -2,7 +2,7 @@ blueprint:
   name: Switch By Timer
   description: Turns on or off a switch depening on a timer.
   domain: automation
-  source_url: https://github.com/bengtmartensson/homeassistant-blueprints/automation/switch_by_timer.yaml
+  source_url: https://github.com/bengtmartensson/homeassistant-blueprints/blob/master/automation/switch_by_timer.yaml
   author: Bengt Martensson
   input:
     the_timer:
