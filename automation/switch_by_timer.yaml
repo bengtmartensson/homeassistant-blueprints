@@ -1,0 +1,40 @@
+blueprint:
+  name: Switch By Timer
+  description: Turns on or off a switch depening on a timer.
+  domain: automation
+  source_url: https://github.com/bengtmartensson/homeassistant-blueprints/automation/switch_by_timer.yaml
+  author: Bengt Martensson
+  input:
+    the_timer:
+      name: Timer to use
+      description: Timer to turn the switch on or off.
+      default:
+      selector:
+        entity:
+          filter:
+            domain: timer
+    the_switch:
+      name: Switch to operate
+      description: Switch to be manipulated.
+      default:
+      selector:
+        entity:
+          filter:
+            domain: switch
+conditions: []
+
+triggers:
+  - trigger: state
+    entity_id: !input the_timer
+
+actions:
+  - action: >
+      {% if trigger.to_state.state == "active" %}
+        switch.turn_on
+      {% else %}
+        switch.turn_off
+      {% endif %}
+    target:
+      entity_id: !input the_switch
+    
+mode: single
